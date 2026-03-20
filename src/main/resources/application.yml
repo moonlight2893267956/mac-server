@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: gold-price-server
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+eastmoney:
+  base-url: https://push2.eastmoney.com
+  quote-path: /api/qt/stock/get
+  secid: 118.AU9999
+  fields: f43,f44,f45,f46,f47,f48,f49,f50,f51,f52,f60,f170
